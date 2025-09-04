@@ -1,0 +1,95 @@
+image: node:18
+
+stages:
+  - test
+  - build
+  - deploy
+
+variables:
+  NODE_ENV: test
+
+# Backend API
+backend-test:
+  stage: test
+  script:
+    - cd backend-api
+    - npm install
+    - npm test
+  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
+
+# Admin Frontend
+admin-test:
+  stage: test
+  script:
+    - cd frontend-admin
+    - npm install
+    - npm test
+  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
+
+# Mobile Seller App
+mobile-test:
+  stage: test
+  script:
+    - cd mobile-seller
+    - npm install
+    - npm test
+  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
+
+# Build stages
+build-backend:
+  stage: build
+  script:
+    - cd backend-api
+    - npm install
+    - npm run build
+  artifacts:
+    paths:
+      - backend-api/dist/
+
+build-admin:
+  stage: build
+  script:
+    - cd frontend-admin
+    - npm install
+    - npm run build
+  artifacts:
+    paths:
+      - frontend-admin/dist/
+
+build-mobile:
+  stage: build
+  script:
+    - cd mobile-seller
+    - npm install
+    - npm run build
+  artifacts:
+    paths:
+      - mobile-seller/dist/
+
+# Deploy stages
+deploy-backend:
+  stage: deploy
+  script:
+    - echo "Deploying backend to Railway..."
+  only:
+    - main
+  environment:
+    name: production
+
+deploy-admin:
+  stage: deploy
+  script:
+    - echo "Deploying admin frontend to Netlify..."
+  only:
+    - main
+  environment:
+    name: production
+
+deploy-mobile:
+  stage: deploy
+  script:
+    - echo "Deploying mobile app to Vercel..."
+  only:
+    - main
+  environment:
+    name: production
