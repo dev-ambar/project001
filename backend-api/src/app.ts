@@ -1,10 +1,10 @@
 import express from 'express';
 import cors from 'cors';
-import { authRoutes } from '../routes/auth.routes';
-import { adminRoutes } from '../routes/admin.routes';
-import { errorHandler } from '../middleware/error.middleware';
+import { authRoutes } from './routes/auth.routes';
+import { adminRoutes } from './routes/admin.routes';
+import { errorHandler } from './middleware/error.middleware';
 
-const app = express();
+export const app = express();
 
 // Middleware
 app.use(cors());

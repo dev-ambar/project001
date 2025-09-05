@@ -46,8 +46,9 @@ describe('Authentication Tests', () => {
 
   describe('POST /api/auth/login', () => {
     beforeAll(async () => {
+      await User.deleteMany({});
       await User.create({
-        email: 'test@example.com',
+        email: 'login.test@example.com',
         password: 'Password123!',
         name: 'Test User',
         role: 'seller'
@@ -58,20 +59,20 @@ describe('Authentication Tests', () => {
       const response = await request(app)
         .post('/api/auth/login')
         .send({
-          email: 'test@example.com',
+          email: 'login.test@example.com',
           password: 'Password123!'
         });
 
       expect(response.status).toBe(200);
       expect(response.body).toHaveProperty('token');
-      expect(response.body.user).toHaveProperty('email', 'test@example.com');
+      expect(response.body.user).toHaveProperty('email', 'login.test@example.com');
     });
 
     it('should reject invalid credentials', async () => {
       const response = await request(app)
         .post('/api/auth/login')
         .send({
-          email: 'test@example.com',
+          email: 'login.test@example.com',
           password: 'wrong-password'
         });
 
@@ -85,9 +86,11 @@ describe('Authentication Tests', () => {
     let sellerToken: string;
 
     beforeAll(async () => {
+      await User.deleteMany({});
+      
       // Create admin user
       const admin = await User.create({
-        email: 'admin@example.com',
+        email: 'admin.test@example.com',
         password: 'Password123!',
         name: 'Admin User',
         role: 'admin'
@@ -95,7 +98,7 @@ describe('Authentication Tests', () => {
 
       // Create seller user
       const seller = await User.create({
-        email: 'seller@example.com',
+        email: 'seller.test@example.com',
         password: 'Password123!',
         name: 'Seller User',
         role: 'seller'
